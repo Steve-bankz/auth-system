@@ -1,0 +1,22 @@
+# docker-compose.yml
+version: '3.8' # Specifies the version of the Docker Compose file format
+
+services:
+  # Defines the PostgreSQL service
+  postgres:
+    image: postgres:14-alpine # Use the official PostgreSQL 14 image from Docker Hub
+    container_name: auth_system_db # A custom name for our container
+    restart: always # Always restart the container if it stops
+    ports:
+      - "5432:5432" # Map port 5432 on the host to port 5432 in the container
+    environment:
+      # These variables are used by the postgres image to initialize the database
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD} # <-- IMPORTANT: Use the SAME password as in your .env file
+      POSTGRES_DB: ${DB_DATABASE} # Creates this database on startup
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persist database data on the host machine
+
+# Defines a named volume to ensure data is not lost when the container is removed
+volumes:
+  postgres_data:
