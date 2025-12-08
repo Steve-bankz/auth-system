@@ -9,6 +9,7 @@ import { KeysModule } from './keys/keys.module';
 import { User } from './users/user.entity';
 import { ApiKey } from './keys/api-key.entity';
 import { ProtectedRoutesController } from './protected-routes/protected-routes.controller';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { ProtectedRoutesController } from './protected-routes/protected-routes.c
     AuthModule,
     UsersModule,
     KeysModule,
+    AdminModule,
   ],
   controllers: [AppController, ProtectedRoutesController],
   providers: [AppService],

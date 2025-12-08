@@ -19,6 +19,9 @@ export class User {
   @Column({ nullable: false })
   password: string;
 
+  @Column({ type: 'boolean', default: false }) 
+  isAdmin: boolean;
+
   @CreateDateColumn()
   created_at: Date;
 
